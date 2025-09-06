@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do Flow</title>
+<style>
+  body,html{margin:0;padding:0;height:100%;scroll-behavior:smooth;font-family:sans-serif;background:#f4f4f4;}
+  .container{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;}
+  .page{height:100vh;display:flex;flex-direction:column;scroll-snap-align:start;}
+  header{background:#222;color:#fff;padding:15px;text-align:center;font-size:20px;font-weight:bold;}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px;overflow-y:auto;}
+  footer{padding:15px;text-align:center;background:#eee;}
+  button{padding:12px 20px;border:none;border-radius:6px;background:#222;color:#fff;cursor:pointer;margin:8px 0;}
+  input{padding:10px;width:90%;max-width:320px;border:1px solid #ccc;border-radius:6px;margin-bottom:10px;}
+  ul{list-style:none;padding:0;margin-top:10px;width:100%;max-width:320px;}
+  li{padding:10px;background:#fff;margin:6px 0;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Page 1 -->
+  <section class="page" id="page1">
+    <header>Welcome</header>
+    <main>
+      <h2>To-Do Flow ✅</h2>
+      <p>Organize your day in 3 simple steps.</p>
+    </main>
+    <footer>
+      <a href="#page2"><button>Start</button></a>
+    </footer>
+  </section>
+
+  <!-- Page 2 -->
+  <section class="page" id="page2">
+    <header>Add Tasks</header>
+    <main>
+      <input id="taskInput" type="text" placeholder="Enter a task">
+      <button onclick="addTask()">Add Task</button>
+      <ul id="taskList"></ul>
+    </main>
+    <footer>
+      <a href="#page3"><button>Next → Review</button></a>
+    </footer>
+  </section>
+
+  <!-- Page 3 -->
+  <section class="page" id="page3">
+    <header>Review Tasks</header>
+    <main>
+      <ul id="reviewList"></ul>
+    </main>
+    <footer>
+      <button onclick="finish()">Finish</button>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+  let tasks = [];
+  function addTask(){
+    let input=document.getElementById('taskInput');
+    if(input.value.trim()!==""){
+      tasks.push(input.value.trim());
+      let li=document.createElement('li');
+      li.textContent=input.value.trim();
+      document.getElementById('taskList').appendChild(li);
+      input.value="";
+    }
+  }
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==="#page3"){
+      let review=document.getElementById('reviewList');
+      review.innerHTML="";
+      tasks.forEach(t=>{
+        let li=document.createElement('li');
+        li.textContent=t;
+        review.appendChild(li);
+      });
+    }
+  });
+  function finish(){
+    if(tasks.length===0){alert("No tasks added.");return;}
+    alert("You added:\n- "+tasks.join("\n- "));
+    tasks=[];
+    document.getElementById('taskList').innerHTML="";
+    document.getElementById('reviewList').innerHTML="";
+    location.hash="#page1";
+  }
+</script>
+</body>
+</html>
